@@ -1,0 +1,80 @@
+:root {
+  --terracotta: #c75b39;
+  --terracotta-dark: #a14428;
+  --cream: #fdf5e6;
+  --cream-dark: #f5e6c8;
+  --brown-dark: #2c1810;
+  --brown-mid: #5c3a2a;
+  --brown-light: #8b5e3c;
+  --green-ready: #4a7c59;
+  --yellow-prep: #d4a017;
+  --gray-muted: #888;
+  --shadow: 0 2px 8px rgba(44, 24, 16, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--brown-dark);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+input {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--cream-dark);
+  border-radius: 6px;
+  background: white;
+  color: var(--brown-dark);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-receipt, .print-receipt * {
+    visibility: visible;
+  }
+  .print-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 2rem;
+    font-size: 14px;
+    color: black;
+    background: white;
+  }
+}

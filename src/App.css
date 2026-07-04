@@ -1,0 +1,70 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--brown-dark);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  color: var(--cream);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.toggle-btn {
+  background: var(--brown-mid);
+  color: var(--cream-dark);
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.toggle-btn:hover {
+  background: var(--brown-light);
+}
+
+.toggle-btn.active {
+  background: var(--terracotta);
+  color: white;
+}
+
+.app-main {
+  flex: 1;
+  padding: 1rem 0;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--gray-muted);
+  border-top: 1px solid var(--cream-dark);
+  margin-top: auto;
+}
+
+@media print {
+  .app-header,
+  .app-footer,
+  .app-main > *:not(.counter-view) {
+    display: none;
+  }
+}
