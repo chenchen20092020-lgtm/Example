@@ -10,11 +10,18 @@ const STATUS_FLOW = {
 function CounterView({ orders, onUpdateStatus }) {
   const printRef = useRef(null)
 
+  const counts = {
+    received: orders.filter(o => o.status === 'received').length,
+    preparing: orders.filter(o => o.status === 'preparing').length,
+    done: orders.filter(o => o.status === 'done').length,
+  }
+
   const handlePrint = (order) => {
     const el = printRef.current
     if (!el) return
     el.innerHTML = `
       <h2 style="text-align:center;margin-bottom:0.5rem;">Ed's Diner</h2>
+      <p style="text-align:center;font-size:0.8em;letter-spacing:0.2em;">REAL PIT BBQ · EST. 1987</p>
       <hr/>
       <p><strong>Order #${order.id}</strong></p>
       <p>Name: ${order.pickupName}</p>
@@ -33,18 +40,32 @@ function CounterView({ orders, onUpdateStatus }) {
 
   return (
     <div className="counter-view">
-      <h2 className="counter-title">Order Queue</h2>
+      <div className="counter-head">
+        <h2 className="counter-title">Order Queue</h2>
+        <div className="counter-stats">
+          <span className="stat stat-received">待處理 <strong>{counts.received}</strong></span>
+          <span className="stat stat-preparing">準備中 <strong>{counts.preparing}</strong></span>
+          <span className="stat stat-done">完成 <strong>{counts.done}</strong></span>
+        </div>
+      </div>
+
       {orders.length === 0 ? (
-        <p className="counter-empty">No orders yet — waiting for customers</p>
+        <div className="counter-empty">
+          <span className="counter-empty-emoji">🧾</span>
+          <p>No orders yet — waiting for customers</p>
+        </div>
       ) : (
         <div className="order-grid">
           {orders.map(order => {
             const status = STATUS_FLOW[order.status]
             return (
-              <div key={order.id} className={`order-card status-${order.status}`}>
+              <article key={order.id} className={`order-card status-${order.status}`}>
                 <div className="order-header">
                   <span className="order-number">#{order.id}</span>
-                  <span className={`status-badge badge-${order.status}`}>{status.label}</span>
+                  <span className={`status-badge badge-${order.status}`}>
+                    <span className="status-dot" aria-hidden="true" />
+                    {status.label}
+                  </span>
                 </div>
                 <div className="order-meta">
                   <span className="order-name">{order.pickupName}</span>
@@ -53,12 +74,15 @@ function CounterView({ orders, onUpdateStatus }) {
                 <ul className="order-items">
                   {order.items.map(item => (
                     <li key={item.id}>
-                      {item.emoji} {item.name} ×{item.qty}
+                      <span>{item.emoji} {item.name} ×{item.qty}</span>
                       <span className="item-subtotal">NT${item.price * item.qty}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="order-total">Total: NT${order.total}</div>
+                <div className="order-total">
+                  <span>Total</span>
+                  <span className="order-total-amount">NT${order.total}</span>
+                </div>
                 <div className="order-actions">
                   {status.next && (
                     <button
@@ -72,7 +96,7 @@ function CounterView({ orders, onUpdateStatus }) {
                     🖨️ Print
                   </button>
                 </div>
-              </div>
+              </article>
             )
           })}
         </div>
